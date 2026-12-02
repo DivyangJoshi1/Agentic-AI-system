@@ -44,7 +44,7 @@ class Tool:
         """Raise ToolError if the result is unusable."""
 
 
-# --------------------------------------------------------------------------- calculator
+# calculator
 _OPS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
     ast.Div: operator.truediv, ast.Mod: operator.mod, ast.Pow: operator.pow,
@@ -91,7 +91,7 @@ class Calculator(Tool):
             raise ToolError("calculator produced a non-finite value", "bad_response")
 
 
-# --------------------------------------------------------------------------- web search
+# web search
 _A_RESULT = re.compile(r'<a[^>]*class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', re.S)
 _A_SNIPPET = re.compile(r'<a[^>]*class="result__snippet"[^>]*>(.*?)</a>', re.S)
 _TAG = re.compile(r"<[^>]+>")
@@ -179,7 +179,7 @@ class WebSearch(Tool):
                 raise ToolError("malformed search response (bad result item)", "bad_response")
 
 
-# --------------------------------------------------------------------------- page fetch
+# page fetch
 class _TextExtractor(HTMLParser):
     SKIP = {"script", "style", "noscript", "svg", "head", "nav", "footer"}
 
@@ -261,7 +261,7 @@ class FetchPage(Tool):
             raise ToolError("page has too little readable text", "empty")
 
 
-# --------------------------------------------------------------------------- toolbox
+# toolbox
 class ToolBox:
     def __init__(self, tools: list[Tool]):
         self.tools = {t.name: t for t in tools}

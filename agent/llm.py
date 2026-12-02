@@ -31,7 +31,7 @@ def extract_json(text: str) -> dict:
     raise ValueError("no valid JSON object found")
 
 
-# --------------------------------------------------------------------------- prompts (real LLM)
+# prompts (real LLM)
 _SYS = "You are one module of an autonomous research agent. Reply with a single JSON object and nothing else."
 
 REF_HELP = ('Steps may reference URLs from an earlier web_search step with the string "@<step_id>.url.<n>" '
@@ -201,7 +201,7 @@ class GeminiLLM:
         return _call_json(task, payload, self._complete)
 
 
-# --------------------------------------------------------------------------- deterministic mock
+# deterministic mock
 _COMPANY = re.compile(r"\b(?:for|on|of|about)\s+(?:the\s+company\s+)?[\"']?([A-Z][\w\-.]*(?:\s+[A-Z][\w\-.]*)*)")
 _USERS = re.compile(r"(\d+(?:\.\d+)?) million registered users")
 _ARR = re.compile(r"\$(\d+(?:\.\d+)?) million in annual recurring revenue")

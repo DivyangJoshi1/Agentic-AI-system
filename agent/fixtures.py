@@ -1,7 +1,6 @@
-"""SYNTHETIC offline data: a fictional note-taking market. Nothing here describes a real company.
-
+"""SYNTHETIC offline data: a fictional note-taking market.
 Used only by `--tools simulated` (offline demo / tests). The simulated tools implement the same
-interface and the same result validation as the live ones, so the agent code path is identical.
+interface and the same result validation as the live ones.
 """
 from __future__ import annotations
 

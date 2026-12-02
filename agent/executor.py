@@ -39,7 +39,7 @@ class Executor:
         self.tool_failures: Counter = Counter()
         self.stats: Counter = Counter()
 
-    # ------------------------------------------------------------------ helpers
+    # helpers
     def circuit_open(self, tool: str) -> bool:
         return self.tool_failures[tool] >= self.cfg.circuit_threshold
 
@@ -82,7 +82,7 @@ class Executor:
             return fix
         return {"action": "skip", "reason": fix.get("reason", "model gave up")}
 
-    # ------------------------------------------------------------------ main entry
+    # main entry
     def run_step(self, step: dict, phase: str = "research") -> dict:
         sid, tool = step["id"], step["tool"]
         rec = {"id": sid, "tool": tool, "phase": phase, "purpose": step.get("purpose", ""), "status": "pending",
@@ -128,7 +128,7 @@ class Executor:
             else:
                 return self._succeed(rec, tool, result)
 
-    # ------------------------------------------------------------------ outcomes
+    # outcomes
     def _succeed(self, rec, tool, result):
         rec["status"] = "ok"
         rec["recovered"] = rec["retries"] > 0

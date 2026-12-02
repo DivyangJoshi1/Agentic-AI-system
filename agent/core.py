@@ -23,7 +23,7 @@ class Agent:
         kw = {"sleep": sleep} if sleep else {}
         self.executor = Executor(toolbox, llm, self.cfg, self.trace, **kw)
 
-    # ------------------------------------------------------------------ public
+    # public
     def run(self, goal: str) -> dict:
         t0 = time.monotonic()
         self.trace.section("GOAL")
@@ -35,7 +35,7 @@ class Agent:
             return build_report(goal, "failed", None, [], self.executor.records, [], None, None, self.executor.evidence,
                                 dict(self.executor.stats), [], time.monotonic() - t0, error=f"{type(e).__name__}: {e}")
 
-    # ------------------------------------------------------------------ pipeline
+    # pipeline
     def _plan(self, goal: str) -> dict:
         names = set(self.toolbox.tools)
         payload = {"goal": goal, "tools": self.toolbox.describe(), "max_steps": self.cfg.max_steps,
@@ -55,7 +55,7 @@ class Agent:
     def _run(self, goal: str, t0: float) -> dict:
         ex, cfg, tr = self.executor, self.cfg, self.trace
 
-        # 1. PLAN ----------------------------------------------------------------------------------
+        # 1. PLAN
         tr.section("PLAN")
         plan = self._plan(goal)
         if plan.get("clarification_needed"):
@@ -71,12 +71,12 @@ class Agent:
         for s in plan["steps"]:
             tr.log("PLAN", f"{s['id']}: {s['tool']}({json.dumps(s['args'])}) - {s.get('purpose', '')}")
 
-        # 2. EXECUTE -------------------------------------------------------------------------------
+        # 2. EXECUTE
         tr.section("EXECUTE")
         for s in plan["steps"]:
             ex.run_step(s)
 
-        # 3. REFLECT / REPLAN ----------------------------------------------------------------------
+        # 3. REFLECT / REPLAN
         replans = 0
         while (ex.pages_fetched() < cfg.min_pages and replans < cfg.max_replans and not ex.circuit_open("fetch_page")):
             replans += 1
@@ -99,11 +99,11 @@ class Agent:
         if ex.circuit_open("fetch_page") and ex.pages_fetched() < cfg.min_pages:
             tr.log("REFLECT", "fetch_page circuit is open -> degrading gracefully: the brief will use search snippets only")
 
-        # 4. ANALYSE (calculator) -----------------------------------------------------------------
+        # 4. ANALYSE (calculator)
         tr.section("ANALYSE")
         metrics = self._derive_metrics(company)
 
-        # 5. SYNTHESISE And SELF-VERIFY -------------------------------------------------------------
+        # 5. SYNTHESISE And SELF-VERIFY
         tr.section("SYNTHESISE")
         failures = [{"id": r["id"], "tool": r["tool"], "status": r["status"], "reason": r["note"]}
                     for r in ex.records if r["status"] == "failed" or r.get("skip_kind") in ("circuit", "dependency")]
