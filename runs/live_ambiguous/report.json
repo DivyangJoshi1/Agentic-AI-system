@@ -1,0 +1,22 @@
+{
+  "goal": "Make me a brief",
+  "status": "needs_clarification",
+  "company": null,
+  "assumptions": [],
+  "summary": null,
+  "target": null,
+  "competitors": [],
+  "metrics": [],
+  "findings": [],
+  "unverified_findings": [],
+  "caveats": [],
+  "grounding_score": null,
+  "plan": [],
+  "execution": [],
+  "sources": [],
+  "stats": {
+    "elapsed_seconds": 1.12
+  },
+  "error": null,
+  "clarification_question": "Which company would you like me to make a brief for?"
+}

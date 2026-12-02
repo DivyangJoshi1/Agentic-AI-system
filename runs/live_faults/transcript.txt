@@ -1,0 +1,111 @@
+# run config: llm=gemini-3.5-flash-lite (GeminiLLM) tools=live inject_failure=timeout,empty_page,bad_response max_retries=2
+
+=== GOAL ===
+Produce a competitive-landscape brief for Stripe
+
+=== PLAN ===
+[PLAN] company = Stripe
+[PLAN] rationale: To produce a comprehensive competitive-landscape brief for Stripe, we need to identify its primary competitors in online payment processing and fintech, gather recent financial and market share data, and examine their core product offerings and pricing structures.
+[PLAN] assumption: Stripe operates primarily in online payment processing, developer APIs, and financial infrastructure.
+[PLAN] assumption: Key competitors include Adyen, PayPal/Braintree, Square (Block), and Checkout.com.
+[PLAN] assumption: Public web sources contain up-to-date competitive analysis and market reports for 2026.
+[PLAN] s1: web_search({"query": "Stripe main competitors market share payment processing 2026", "max_results": 5}) - Identify Stripe's top competitors and recent market positioning.
+[PLAN] s2: web_search({"query": "Stripe vs Adyen vs PayPal Braintree comparison features pricing", "max_results": 5}) - Find detailed comparison reports between Stripe and its main rivals.
+[PLAN] s3: fetch_page({"url": "@s1.url.0"}) - Extract key competitive insights from the top search result about Stripe's landscape.
+[PLAN] s4: fetch_page({"url": "@s2.url.0"}) - Extract product feature and pricing comparison details from the second search result.
+
+=== EXECUTE ===
+[STEP] s1 [web_search] Identify Stripe's top competitors and recent market positioning.
+[CALL] web_search({"query": "Stripe main competitors market share payment processing 2026", "max_results": 5})
+[ERROR] bad_response: malformed search response (results is not a list)
+[RECOVER] The previous search response was malformed. Simplifying the query and reducing max_results may yield a valid response format. -> new args {"query": "Stripe competitors payment processing market position", "max_results": 3}
+[CALL] web_search({"query": "Stripe competitors payment processing market position", "max_results": 3})
+[OK] 3 results: https://en.wikipedia.org/?curid=32845520; https://en.wikipedia.org/?curid=4524; https://en.wikipedia.org/?curid=27355700  (recovered after 1 retry)
+[STEP] s2 [web_search] Find detailed comparison reports between Stripe and its main rivals.
+[CALL] web_search({"query": "Stripe vs Adyen vs PayPal Braintree comparison features pricing", "max_results": 5})
+[ERROR] empty: search returned no results
+[RECOVER] The previous search query was too specific and yielded no results. Broadening the query to focus on the core comparison between Stripe and Adyen. -> new args {"query": "Stripe vs Adyen payment gateway comparison"}
+[CALL] web_search({"query": "Stripe vs Adyen payment gateway comparison", "max_results": 5})
+[ERROR] empty: search returned no results
+[RECOVER] The previous specific query returned no results, so I am broadening the search to find market analysis and competitor reports. -> new args {"query": "Stripe competitors market share analysis 2024"}
+[CALL] web_search({"query": "Stripe competitors market share analysis 2024", "max_results": 5})
+[OK] 5 results: https://en.wikipedia.org/?curid=45538011; https://en.wikipedia.org/?curid=2720954; https://en.wikipedia.org/?curid=46445426 ...  (recovered after 2 retries)
+[STEP] s3 [fetch_page] Extract key competitive insights from the top search result about Stripe's landscape.
+[CALL] fetch_page({"url": "https://en.wikipedia.org/?curid=32845520"})
+[ERROR] timeout: [injected] page request timed out
+[RETRY] transient failure -> retry 1/2 after 0.50s backoff
+[CALL] fetch_page({"url": "https://en.wikipedia.org/?curid=32845520"})
+[OK] fetched 6000 chars from https://en.wikipedia.org/?curid=32845520 (title: 'Stripe, LLC - Wikipedia')  (recovered after 1 retry)
+[STEP] s4 [fetch_page] Extract product feature and pricing comparison details from the second search result.
+[CALL] fetch_page({"url": "https://en.wikipedia.org/?curid=45538011"})
+[ERROR] empty: page has too little readable text
+[RECOVER] The previous URL yielded too little readable text. Retrying with the next untried candidate URL. -> new args {"url": "https://en.wikipedia.org/?curid=2720954"}
+[CALL] fetch_page({"url": "https://en.wikipedia.org/?curid=2720954"})
+[OK] fetched 6000 chars from https://en.wikipedia.org/?curid=2720954 (title: 'Data analysis - Wikipedia')  (recovered after 1 retry)
+
+=== ANALYSE ===
+[STEP] c1 [calculator] Revenue per employee in 2024
+[CALL] calculator({"expression": "5100000000 / 8500"})
+[OK] 5100000000 / 8500 = 600000.0
+[STEP] c2 [calculator] Payment volume per business in 2025
+[CALL] calculator({"expression": "1900000000000 / 5000000"})
+[OK] 1900000000000 / 5000000 = 380000.0
+
+=== SYNTHESISE ===
+[VERIFY] 3/3 findings grounded in cited sources (score=1.0)
+
+=== FINAL REPORT (Markdown; JSON saved alongside) ===
+# Competitive brief: Stripe
+
+**Goal:** Produce a competitive-landscape brief for Stripe  
+**Status:** `success`  **Grounding score:** 1.0
+
+## Summary
+Stripe is a major financial services and software as a service company that provides payment-processing software and application programming interfaces. As the largest privately owned financial technology company, Stripe boasts a valuation of about $159 billion. Its competitors include firms like Block, Inc., which serves as a U.S. market leader in point-of-sale systems.
+
+## Competitors
+- **Block, Inc.** - U.S. market leader in point-of-sale systems with 57 million users and 4 million sellers. [e3]
+
+## Derived metrics (calculator tool)
+| Metric | Expression | Value |
+|---|---|---|
+| Revenue per employee in 2024 | `5100000000 / 8500` | 600000.00 |
+| Payment volume per business in 2025 | `1900000000000 / 5000000` | 380000.00 |
+
+## Findings (each verified against its cited source)
+- Stripe is the largest privately owned financial technology company, with a valuation of about $159 billion and over $1.9 trillion in payment volume processed in 2025. [e9]
+- Block is a U.S. market leader in point-of-sale systems. [e3]
+- Stripe has 8,500 employees as of 2025. [e9]
+
+## Caveats / limitations
+- Competitive landscape coverage is limited to available evidence items.
+
+## What the agent did
+| Step | Tool | Status | Retries | Note |
+|---|---|---|---|---|
+| s1 | web_search | ok | 1 | 3 results: https://en.wikipedia.org/?curid=32845520; https://en.wikipedia.org/?curid=4524; https://en.wikipedi |
+| s2 | web_search | ok | 2 | 5 results: https://en.wikipedia.org/?curid=45538011; https://en.wikipedia.org/?curid=2720954; https://en.wikip |
+| s3 | fetch_page | ok | 1 | fetched 6000 chars from https://en.wikipedia.org/?curid=32845520 (title: 'Stripe, LLC - Wikipedia') |
+| s4 | fetch_page | ok | 1 | fetched 6000 chars from https://en.wikipedia.org/?curid=2720954 (title: 'Data analysis - Wikipedia') |
+| c1 | calculator | ok | 0 | 5100000000 / 8500 = 600000.0 |
+| c2 | calculator | ok | 0 | 1900000000000 / 5000000 = 380000.0 |
+
+Stats: {'fixes': 4, 'recovered_steps': 4, 'retries': 1, 'elapsed_seconds': 24.23}
+
+## Sources
+- [e1] (snippet) Stripe, LLC - https://en.wikipedia.org/?curid=32845520
+- [e2] (snippet) Burroughs Corporation - https://en.wikipedia.org/?curid=4524
+- [e3] (snippet) Block, Inc. - https://en.wikipedia.org/?curid=27355700
+- [e4] (snippet) Unicorn (finance) - https://en.wikipedia.org/?curid=45538011
+- [e5] (snippet) Data analysis - https://en.wikipedia.org/?curid=2720954
+- [e6] (snippet) Samsung Electronics - https://en.wikipedia.org/?curid=46445426
+- [e7] (snippet) Intel - https://en.wikipedia.org/?curid=14617
+- [e8] (snippet) DeepSeek (AI) - https://en.wikipedia.org/?curid=79122294
+- [e9] (page) Stripe, LLC - Wikipedia - https://en.wikipedia.org/?curid=32845520
+- [e10] (page) Data analysis - Wikipedia - https://en.wikipedia.org/?curid=2720954
+
+## Assumptions
+- Stripe operates primarily in online payment processing, developer APIs, and financial infrastructure.
+- Key competitors include Adyen, PayPal/Braintree, Square (Block), and Checkout.com.
+- Public web sources contain up-to-date competitive analysis and market reports for 2026.
+

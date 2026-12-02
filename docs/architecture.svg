@@ -1,0 +1,134 @@
+<svg viewBox="0 0 1180 760" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+  </defs>
+  <rect width="1180" height="760" fill="#fff"/>
+  <text x="590" y="30" text-anchor="middle" font-size="20" font-weight="bold">Competitive-landscape agent: architecture and control flow</text>
+
+  <!-- user -->
+  <rect x="30" y="70" width="150" height="60" rx="10" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+  <text x="105" y="95" text-anchor="middle" font-weight="bold">User goal</text>
+  <text x="105" y="114" text-anchor="middle" font-size="11">CLI: main.py "brief for X"</text>
+
+  <!-- planner -->
+  <rect x="230" y="60" width="210" height="80" rx="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+  <text x="335" y="85" text-anchor="middle" font-weight="bold">1. Planner (LLM)</text>
+  <text x="335" y="104" text-anchor="middle" font-size="11">goal → company, rationale,</text>
+  <text x="335" y="119" text-anchor="middle" font-size="11">assumptions, steps (JSON)</text>
+
+  <rect x="490" y="60" width="200" height="80" rx="10" fill="#f3f0ff" stroke="#7048e8" stroke-width="2"/>
+  <text x="590" y="85" text-anchor="middle" font-weight="bold">Plan validator</text>
+  <text x="590" y="104" text-anchor="middle" font-size="11">tools exist? ids unique? refs point</text>
+  <text x="590" y="119" text-anchor="middle" font-size="11">backward? ≤ max steps? (1 repair round)</text>
+
+  <rect x="740" y="60" width="200" height="80" rx="10" fill="#fff0f0" stroke="#c0392b" stroke-width="2"/>
+  <text x="840" y="85" text-anchor="middle" font-weight="bold">Ambiguous goal?</text>
+  <text x="840" y="104" text-anchor="middle" font-size="11">no company named → stop and</text>
+  <text x="840" y="119" text-anchor="middle" font-size="11">ask (status needs_clarification)</text>
+
+  <!-- trace -->
+  <rect x="990" y="60" width="170" height="80" rx="10" fill="#f1f3f5" stroke="#495057" stroke-width="2"/>
+  <text x="1075" y="85" text-anchor="middle" font-weight="bold">Trace</text>
+  <text x="1075" y="104" text-anchor="middle" font-size="11">transcript.txt + trace.jsonl</text>
+  <text x="1075" y="119" text-anchor="middle" font-size="11">(every stage logs here)</text>
+
+  <!-- executor big box -->
+  <rect x="30" y="190" width="640" height="300" rx="12" fill="#f8fff8" stroke="#2f9e44" stroke-width="2"/>
+  <text x="350" y="214" text-anchor="middle" font-weight="bold" font-size="15">2. Executor: runs each step, never crashes the run</text>
+
+  <rect x="50" y="232" width="190" height="95" rx="8" fill="#fff" stroke="#2f9e44"/>
+  <text x="145" y="252" text-anchor="middle" font-weight="bold">Resolve + dedupe</text>
+  <text x="145" y="271" text-anchor="middle" font-size="11">"@s2.url.1" → real URL</text>
+  <text x="145" y="286" text-anchor="middle" font-size="11">skip already-fetched URLs</text>
+  <text x="145" y="301" text-anchor="middle" font-size="11">skip if dependency failed</text>
+  <text x="145" y="316" text-anchor="middle" font-size="11">skip if circuit breaker open</text>
+
+  <rect x="270" y="232" width="190" height="95" rx="8" fill="#fff" stroke="#2f9e44"/>
+  <text x="365" y="252" text-anchor="middle" font-weight="bold">Call + validate result</text>
+  <text x="365" y="271" text-anchor="middle" font-size="11">check args → run tool →</text>
+  <text x="365" y="286" text-anchor="middle" font-size="11">tool.check(result): empty or</text>
+  <text x="365" y="301" text-anchor="middle" font-size="11">malformed counts as failure</text>
+
+  <rect x="490" y="232" width="165" height="95" rx="8" fill="#fff" stroke="#2f9e44"/>
+  <text x="572" y="252" text-anchor="middle" font-weight="bold">Evidence store</text>
+  <text x="572" y="271" text-anchor="middle" font-size="11">e1..eN: page text and</text>
+  <text x="572" y="286" text-anchor="middle" font-size="11">search snippets, each with</text>
+  <text x="572" y="301" text-anchor="middle" font-size="11">id + url + title</text>
+
+  <rect x="50" y="355" width="605" height="120" rx="8" fill="#fff5f5" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="352" y="375" text-anchor="middle" font-weight="bold" fill="#c0392b">Recovery policy (on ToolError)</text>
+  <text x="70" y="397" font-size="12">• transient (timeout / network) → exponential backoff retry (0.5s, 1s, …)</text>
+  <text x="70" y="415" font-size="12">• non-transient (empty / bad_response / not_found) → ask LLM "fix": new URL / reworded query / fixed expr</text>
+  <text x="70" y="433" font-size="12">• retries exhausted → mark step failed, keep going; 2 failures of one tool → circuit breaker opens</text>
+  <text x="70" y="451" font-size="12">• too few pages read → REFLECT: ask LLM for ≤2 extra steps (replan, once)</text>
+  <text x="70" y="467" font-size="12">• recovery LLM itself fails → treated as "skip", never as a crash</text>
+
+  <!-- tools -->
+  <rect x="720" y="190" width="440" height="300" rx="12" fill="#fffbea" stroke="#f08c00" stroke-width="2"/>
+  <text x="940" y="214" text-anchor="middle" font-weight="bold" font-size="15">ToolBox (validated dispatch)</text>
+  <rect x="740" y="230" width="195" height="70" rx="8" fill="#fff" stroke="#f08c00"/>
+  <text x="837" y="252" text-anchor="middle" font-weight="bold">web_search</text>
+  <text x="837" y="270" text-anchor="middle" font-size="11">DuckDuckGo HTML → Wikipedia</text>
+  <text x="837" y="285" text-anchor="middle" font-size="11">fallback; title/url/snippet</text>
+  <rect x="955" y="230" width="185" height="70" rx="8" fill="#fff" stroke="#f08c00"/>
+  <text x="1047" y="252" text-anchor="middle" font-weight="bold">fetch_page</text>
+  <text x="1047" y="270" text-anchor="middle" font-size="11">HTML → text; SSRF guard</text>
+  <text x="1047" y="285" text-anchor="middle" font-size="11">(public http/https only)</text>
+  <rect x="740" y="315" width="400" height="55" rx="8" fill="#fff" stroke="#f08c00"/>
+  <text x="940" y="337" text-anchor="middle" font-weight="bold">calculator</text>
+  <text x="940" y="355" text-anchor="middle" font-size="11">AST-whitelisted arithmetic (no eval), used in the analysis phase</text>
+  <rect x="740" y="390" width="400" height="80" rx="8" fill="#fff0f0" stroke="#c0392b" stroke-dasharray="6 3"/>
+  <text x="940" y="412" text-anchor="middle" font-weight="bold" fill="#c0392b">FaultyToolBox (--inject-failure)</text>
+  <text x="940" y="430" text-anchor="middle" font-size="11">timeout | empty_page | bad_response | permanent</text>
+  <text x="940" y="446" text-anchor="middle" font-size="11">wraps the real ToolBox to deliberately break calls</text>
+  <text x="940" y="461" text-anchor="middle" font-size="11">Offline: Simulated* tools serve synthetic fixtures</text>
+
+  <!-- analysis / synth -->
+  <rect x="30" y="540" width="260" height="90" rx="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+  <text x="160" y="563" text-anchor="middle" font-weight="bold">3. Analyse</text>
+  <text x="160" y="582" text-anchor="middle" font-size="11">LLM proposes calculations from the</text>
+  <text x="160" y="597" text-anchor="middle" font-size="11">evidence → run via calculator step</text>
+  <text x="160" y="612" text-anchor="middle" font-size="11">(same retry/recovery path)</text>
+
+  <rect x="340" y="540" width="260" height="90" rx="10" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+  <text x="470" y="563" text-anchor="middle" font-weight="bold">4. Synthesiser (LLM)</text>
+  <text x="470" y="582" text-anchor="middle" font-size="11">brief = summary, competitors,</text>
+  <text x="470" y="597" text-anchor="middle" font-size="11">findings{claim, source_id}, caveats</text>
+  <text x="470" y="612" text-anchor="middle" font-size="11">incl. honest failure list</text>
+
+  <rect x="650" y="540" width="240" height="90" rx="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+  <text x="770" y="563" text-anchor="middle" font-weight="bold">5. Grounding verifier</text>
+  <text x="770" y="582" text-anchor="middle" font-size="11">cited source exists? every number</text>
+  <text x="770" y="597" text-anchor="middle" font-size="11">in the claim appears in its text?</text>
+  <text x="770" y="612" text-anchor="middle" font-size="11">else finding is dropped + flagged</text>
+
+  <rect x="940" y="540" width="220" height="90" rx="10" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+  <text x="1050" y="563" text-anchor="middle" font-weight="bold">6. Reporter</text>
+  <text x="1050" y="582" text-anchor="middle" font-size="11">report.json + report.md</text>
+  <text x="1050" y="597" text-anchor="middle" font-size="11">status: success | partial |</text>
+  <text x="1050" y="612" text-anchor="middle" font-size="11">needs_clarification | failed</text>
+
+  <!-- arrows -->
+  <path d="M180 100H228" stroke="#333" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <path d="M440 100H488" stroke="#333" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <path d="M690 100H738" stroke="#c0392b" stroke-width="2" marker-end="url(#r)" fill="none"/>
+  <text x="714" y="130" text-anchor="middle" font-size="10" fill="#c0392b">no company</text>
+  <path d="M590 140V190" stroke="#333" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <text x="600" y="168" font-size="11">valid plan → steps</text>
+  <path d="M670 300H718" stroke="#333" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)" fill="none"/>
+  <path d="M240 280H268" stroke="#333" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+  <path d="M460 280H488" stroke="#333" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+  <path d="M365 327V353" stroke="#c0392b" stroke-width="1.5" marker-end="url(#r)" fill="none"/>
+  <path d="M250 355C250 340 190 340 175 330" stroke="#c0392b" stroke-width="1.5" marker-end="url(#r)" fill="none"/>
+  <text x="228" y="347" font-size="10" fill="#c0392b">retry</text>
+  <path d="M350 490V538" stroke="#333" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <path d="M160 490V538" stroke="#333" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <path d="M290 585H338" stroke="#333" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <path d="M600 585H648" stroke="#333" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <path d="M890 585H938" stroke="#333" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <text x="590" y="662" text-anchor="middle" font-size="12" fill="#555">Replan loop: Executor → REFLECT (too few pages) → Planner/LLM "replan" → Executor (max once).</text>
+  <text x="590" y="684" text-anchor="middle" font-size="12" fill="#555">LLM backends are swappable behind one method, call(task, payload) → dict:  GeminiLLM | AnthropicLLM (real)  |  MockLLM (deterministic, offline).</text>
+  <text x="590" y="706" text-anchor="middle" font-size="12" fill="#555">Tool backends are swappable too: live (web) | simulated (synthetic fixtures). Same validation and agent code path in both.</text>
+  <text x="590" y="740" text-anchor="middle" font-size="11" fill="#888">Red dashed = failure handling. Solid arrows = normal control flow.</text>
+</svg>

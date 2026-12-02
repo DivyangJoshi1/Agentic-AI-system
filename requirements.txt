@@ -1,0 +1,3 @@
+requests>=2.31          # also used for the Gemini REST client
+anthropic>=0.40         # optional: only for --llm anthropic
+pytest>=8.0             # only to run the tests

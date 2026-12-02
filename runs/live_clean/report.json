@@ -1,0 +1,242 @@
+{
+  "goal": "Produce a competitive-landscape brief for Stripe",
+  "status": "success",
+  "company": "Stripe",
+  "assumptions": [
+    "Stripe is the primary company of interest.",
+    "Competitors include Adyen, PayPal/Braintree, Square, and emerging fintech payment providers."
+  ],
+  "summary": "Stripe is a major financial services and software as a service company providing payment-processing software and application programming interfaces for websites and mobile applications. Facing competition from various payment processors and point-of-sale providers, Stripe operates as the largest privately owned financial technology company. The competitive landscape includes major players like Adyen, Block, and PayPal.",
+  "target": {
+    "name": "Stripe",
+    "profile": "Stripe, LLC is an Irish-American multinational financial services and software as a service company dual-headquartered in South San Francisco, California, and Dublin, Ireland, primarily offering payment-processing software and application programming interfaces for e-commerce websites and mobile applications."
+  },
+  "competitors": [
+    {
+      "name": "Adyen",
+      "positioning": "A major provider tailoring payment solutions for developed markets, processing payments via 250+ methods including SEPA Direct Debit and U.S.",
+      "source_ids": [
+        "e6"
+      ]
+    },
+    {
+      "name": "Block",
+      "positioning": "U.S. market leader in point-of-sale systems with 57 million users and 4 million sellers as of 2024.",
+      "source_ids": [
+        "e3"
+      ]
+    },
+    {
+      "name": "PayPal",
+      "positioning": "A payment processing brand that faces regulatory warnings regarding the debanking of users.",
+      "source_ids": [
+        "e5"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Revenue per employee in 2024/2025",
+      "expression": "5100000000 / 8500",
+      "value": 600000.0,
+      "source_ids": [
+        "e7"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Stripe primarily offers payment-processing software and application programming interfaces for e-commerce websites and mobile applications.",
+      "source_id": "e1"
+    },
+    {
+      "claim": "Adyen processes payments via 250+ methods, including SEPA Direct Debit and U.S.",
+      "source_id": "e6"
+    },
+    {
+      "claim": "As of 2024, Block has 57 million users and 4 million sellers, processing $241 billion in payments annually.",
+      "source_id": "e3"
+    },
+    {
+      "claim": "In March 2026, the Federal Trade Commission issued a warning against PayPal and three other payment processing brands for debanking of.",
+      "source_id": "e5"
+    }
+  ],
+  "unverified_findings": [],
+  "caveats": [
+    "Competitive data is limited to available evidence snippets and may not cover all global market competitors comprehensively."
+  ],
+  "grounding_score": 1.0,
+  "plan": [
+    {
+      "id": "s1",
+      "tool": "web_search",
+      "args": {
+        "query": "Stripe major competitors payment processing market share 2026",
+        "max_results": 5
+      },
+      "purpose": "Identify Stripe's top competitors and current market landscape in 2026."
+    },
+    {
+      "id": "s2",
+      "tool": "web_search",
+      "args": {
+        "query": "Adyen vs Stripe comparison features pricing 2026",
+        "max_results": 3
+      },
+      "purpose": "Gather specific competitive data on Stripe's closest enterprise rival, Adyen."
+    },
+    {
+      "id": "s3",
+      "tool": "fetch_page",
+      "args": {
+        "url": "@s1.url.0"
+      },
+      "purpose": "Extract detailed insights from the top search result regarding the competitive landscape."
+    },
+    {
+      "id": "s4",
+      "tool": "fetch_page",
+      "args": {
+        "url": "@s2.url.0"
+      },
+      "purpose": "Extract detailed feature and pricing comparison data between Stripe and Adyen."
+    }
+  ],
+  "execution": [
+    {
+      "id": "s1",
+      "tool": "web_search",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "query": "Stripe major competitors payment processing market share 2026",
+        "max_results": 5
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "5 results: https://en.wikipedia.org/?curid=32845520; https://en.wikipedia.org/?curid=246920; https://en.wikipedia.org/?curid=27355700 ...",
+      "attempts": []
+    },
+    {
+      "id": "s2",
+      "tool": "web_search",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "query": "Adyen enterprise payment gateway features market share vs Stripe",
+        "max_results": 3
+      },
+      "retries": 1,
+      "recovered": true,
+      "note": "1 results: https://en.wikipedia.org/?curid=12130019",
+      "attempts": [
+        {
+          "args": {
+            "query": "Adyen vs Stripe comparison features pricing 2026",
+            "max_results": 3
+          },
+          "error": {
+            "kind": "empty",
+            "message": "search returned no results"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "tool": "fetch_page",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "url": "https://en.wikipedia.org/?curid=32845520"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "fetched 6000 chars from https://en.wikipedia.org/?curid=32845520 (title: 'Stripe, LLC - Wikipedia')",
+      "attempts": []
+    },
+    {
+      "id": "s4",
+      "tool": "fetch_page",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "url": "https://en.wikipedia.org/?curid=12130019"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "fetched 6000 chars from https://en.wikipedia.org/?curid=12130019 (title: 'Consumer-to-business - Wikipedia')",
+      "attempts": []
+    },
+    {
+      "id": "c1",
+      "tool": "calculator",
+      "phase": "analysis",
+      "status": "ok",
+      "args": {
+        "expression": "5100000000 / 8500"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "5100000000 / 8500 = 600000.0",
+      "attempts": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=32845520",
+      "title": "Stripe, LLC"
+    },
+    {
+      "id": "e2",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=246920",
+      "title": "Visa Inc."
+    },
+    {
+      "id": "e3",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=27355700",
+      "title": "Block, Inc."
+    },
+    {
+      "id": "e4",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=29937729",
+      "title": "Rithum"
+    },
+    {
+      "id": "e5",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=195809",
+      "title": "PayPal"
+    },
+    {
+      "id": "e6",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=12130019",
+      "title": "Consumer-to-business"
+    },
+    {
+      "id": "e7",
+      "kind": "page",
+      "url": "https://en.wikipedia.org/?curid=32845520",
+      "title": "Stripe, LLC - Wikipedia"
+    },
+    {
+      "id": "e8",
+      "kind": "page",
+      "url": "https://en.wikipedia.org/?curid=12130019",
+      "title": "Consumer-to-business - Wikipedia"
+    }
+  ],
+  "stats": {
+    "fixes": 1,
+    "recovered_steps": 1,
+    "elapsed_seconds": 15.23
+  },
+  "error": null
+}

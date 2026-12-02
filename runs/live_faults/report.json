@@ -1,0 +1,300 @@
+{
+  "goal": "Produce a competitive-landscape brief for Stripe",
+  "status": "success",
+  "company": "Stripe",
+  "assumptions": [
+    "Stripe operates primarily in online payment processing, developer APIs, and financial infrastructure.",
+    "Key competitors include Adyen, PayPal/Braintree, Square (Block), and Checkout.com.",
+    "Public web sources contain up-to-date competitive analysis and market reports for 2026."
+  ],
+  "summary": "Stripe is a major financial services and software as a service company that provides payment-processing software and application programming interfaces. As the largest privately owned financial technology company, Stripe boasts a valuation of about $159 billion. Its competitors include firms like Block, Inc., which serves as a U.S. market leader in point-of-sale systems.",
+  "target": {
+    "name": "Stripe",
+    "profile": "An Irish-American multinational financial services and software as a service company dual-headquartered in South San Francisco, California, United States, and Dublin, Ireland, offering payment-processing software and application programming interfaces."
+  },
+  "competitors": [
+    {
+      "name": "Block, Inc.",
+      "positioning": "U.S. market leader in point-of-sale systems with 57 million users and 4 million sellers.",
+      "source_ids": [
+        "e3"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Revenue per employee in 2024",
+      "expression": "5100000000 / 8500",
+      "value": 600000.0,
+      "source_ids": [
+        "e9"
+      ]
+    },
+    {
+      "label": "Payment volume per business in 2025",
+      "expression": "1900000000000 / 5000000",
+      "value": 380000.0,
+      "source_ids": [
+        "e9"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Stripe is the largest privately owned financial technology company, with a valuation of about $159 billion and over $1.9 trillion in payment volume processed in 2025.",
+      "source_id": "e9"
+    },
+    {
+      "claim": "Block is a U.S. market leader in point-of-sale systems.",
+      "source_id": "e3"
+    },
+    {
+      "claim": "Stripe has 8,500 employees as of 2025.",
+      "source_id": "e9"
+    }
+  ],
+  "unverified_findings": [],
+  "caveats": [
+    "Competitive landscape coverage is limited to available evidence items."
+  ],
+  "grounding_score": 1.0,
+  "plan": [
+    {
+      "id": "s1",
+      "tool": "web_search",
+      "args": {
+        "query": "Stripe main competitors market share payment processing 2026",
+        "max_results": 5
+      },
+      "purpose": "Identify Stripe's top competitors and recent market positioning."
+    },
+    {
+      "id": "s2",
+      "tool": "web_search",
+      "args": {
+        "query": "Stripe vs Adyen vs PayPal Braintree comparison features pricing",
+        "max_results": 5
+      },
+      "purpose": "Find detailed comparison reports between Stripe and its main rivals."
+    },
+    {
+      "id": "s3",
+      "tool": "fetch_page",
+      "args": {
+        "url": "@s1.url.0"
+      },
+      "purpose": "Extract key competitive insights from the top search result about Stripe's landscape."
+    },
+    {
+      "id": "s4",
+      "tool": "fetch_page",
+      "args": {
+        "url": "@s2.url.0"
+      },
+      "purpose": "Extract product feature and pricing comparison details from the second search result."
+    }
+  ],
+  "execution": [
+    {
+      "id": "s1",
+      "tool": "web_search",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "query": "Stripe competitors payment processing market position",
+        "max_results": 3
+      },
+      "retries": 1,
+      "recovered": true,
+      "note": "3 results: https://en.wikipedia.org/?curid=32845520; https://en.wikipedia.org/?curid=4524; https://en.wikipedia.org/?curid=27355700",
+      "attempts": [
+        {
+          "args": {
+            "query": "Stripe main competitors market share payment processing 2026",
+            "max_results": 5
+          },
+          "error": {
+            "kind": "bad_response",
+            "message": "malformed search response (results is not a list)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "tool": "web_search",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "query": "Stripe competitors market share analysis 2024",
+        "max_results": 5
+      },
+      "retries": 2,
+      "recovered": true,
+      "note": "5 results: https://en.wikipedia.org/?curid=45538011; https://en.wikipedia.org/?curid=2720954; https://en.wikipedia.org/?curid=46445426 ...",
+      "attempts": [
+        {
+          "args": {
+            "query": "Stripe vs Adyen vs PayPal Braintree comparison features pricing",
+            "max_results": 5
+          },
+          "error": {
+            "kind": "empty",
+            "message": "search returned no results"
+          }
+        },
+        {
+          "args": {
+            "query": "Stripe vs Adyen payment gateway comparison",
+            "max_results": 5
+          },
+          "error": {
+            "kind": "empty",
+            "message": "search returned no results"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "tool": "fetch_page",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "url": "https://en.wikipedia.org/?curid=32845520"
+      },
+      "retries": 1,
+      "recovered": true,
+      "note": "fetched 6000 chars from https://en.wikipedia.org/?curid=32845520 (title: 'Stripe, LLC - Wikipedia')",
+      "attempts": [
+        {
+          "args": {
+            "url": "https://en.wikipedia.org/?curid=32845520"
+          },
+          "error": {
+            "kind": "timeout",
+            "message": "[injected] page request timed out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "tool": "fetch_page",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "url": "https://en.wikipedia.org/?curid=2720954"
+      },
+      "retries": 1,
+      "recovered": true,
+      "note": "fetched 6000 chars from https://en.wikipedia.org/?curid=2720954 (title: 'Data analysis - Wikipedia')",
+      "attempts": [
+        {
+          "args": {
+            "url": "https://en.wikipedia.org/?curid=45538011"
+          },
+          "error": {
+            "kind": "empty",
+            "message": "page has too little readable text"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "tool": "calculator",
+      "phase": "analysis",
+      "status": "ok",
+      "args": {
+        "expression": "5100000000 / 8500"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "5100000000 / 8500 = 600000.0",
+      "attempts": []
+    },
+    {
+      "id": "c2",
+      "tool": "calculator",
+      "phase": "analysis",
+      "status": "ok",
+      "args": {
+        "expression": "1900000000000 / 5000000"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "1900000000000 / 5000000 = 380000.0",
+      "attempts": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=32845520",
+      "title": "Stripe, LLC"
+    },
+    {
+      "id": "e2",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=4524",
+      "title": "Burroughs Corporation"
+    },
+    {
+      "id": "e3",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=27355700",
+      "title": "Block, Inc."
+    },
+    {
+      "id": "e4",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=45538011",
+      "title": "Unicorn (finance)"
+    },
+    {
+      "id": "e5",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=2720954",
+      "title": "Data analysis"
+    },
+    {
+      "id": "e6",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=46445426",
+      "title": "Samsung Electronics"
+    },
+    {
+      "id": "e7",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=14617",
+      "title": "Intel"
+    },
+    {
+      "id": "e8",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=79122294",
+      "title": "DeepSeek (AI)"
+    },
+    {
+      "id": "e9",
+      "kind": "page",
+      "url": "https://en.wikipedia.org/?curid=32845520",
+      "title": "Stripe, LLC - Wikipedia"
+    },
+    {
+      "id": "e10",
+      "kind": "page",
+      "url": "https://en.wikipedia.org/?curid=2720954",
+      "title": "Data analysis - Wikipedia"
+    }
+  ],
+  "stats": {
+    "fixes": 4,
+    "recovered_steps": 4,
+    "retries": 1,
+    "elapsed_seconds": 24.23
+  },
+  "error": null
+}

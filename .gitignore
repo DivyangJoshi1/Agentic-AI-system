@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+
+# Scratch runs written by default to runs/<timestamp>/ are ignored.
+# Curated sample runs (runs/live_*, runs/live2_*) are committed on purpose.
+runs/20*/

@@ -1,0 +1,374 @@
+{
+  "goal": "Produce a competitive-landscape brief for Jio",
+  "status": "partial",
+  "company": "Jio",
+  "assumptions": [
+    "Jio refers to Reliance Jio Infocomm Limited / Jio Platforms.",
+    "The primary geographic focus of the brief is the Indian market.",
+    "Data on telecom subscriber share, ARPU, 5G rollouts, and digital services are publicly accessible."
+  ],
+  "summary": "Reliance Jio Infocomm (Jio) is a leading telecommunications and wireless broadband service provider in India. Jio competes with established legacy telecom operators including Bharti Airtel, Vodafone Idea (Vi), and BSNL, as well as emerging satellite providers. Regulatory figures show Jio holding the largest wireless broadband market share at 48.9%. While Jio previously faced interconnection disputes with incumbents, it has also engaged in strategic partnerships, such as partnering with Starlink.",
+  "target": {
+    "name": "Jio",
+    "profile": "Reliance Jio Infocomm (Jio) is a telecommunications operator and wireless broadband service provider in India."
+  },
+  "competitors": [
+    {
+      "name": "Bharti Airtel",
+      "positioning": "A major Indian telecom operator holding a 35.1% wireless broadband share and collaborating with Jio on Starlink integration.",
+      "source_ids": [
+        "e5",
+        "e6",
+        "e7"
+      ]
+    },
+    {
+      "name": "Vodafone Idea (Vi)",
+      "positioning": "A key telecom competitor resulting from the merger of Vodafone India and Idea Cellular, holding an 11.9% wireless broadband share.",
+      "source_ids": [
+        "e1",
+        "e3",
+        "e6"
+      ]
+    },
+    {
+      "name": "Starlink",
+      "positioning": "A satellite internet provider led by Elon Musk that signed deals with major Indian operators including Jio and Airtel.",
+      "source_ids": [
+        "e7"
+      ]
+    }
+  ],
+  "metrics": [],
+  "findings": [
+    {
+      "claim": "As of 31.07.2026, Jio held a 48.9% share among top wireless broadband service providers.",
+      "source_id": "e6"
+    },
+    {
+      "claim": "In 2016, the Telecom Regulatory Authority of India (TRAI) summoned Jio alongside operators Airtel, Vodafone, and Idea Cellular.",
+      "source_id": "e4"
+    },
+    {
+      "claim": "Vodafone, Bharti Airtel and Idea Cellular denied interconnection to Reliance Jio Infocomm (Jio), the latest entrant into India's telecom service.",
+      "source_id": "e5"
+    },
+    {
+      "claim": "As of March 2018, Vodafone India had a market share of 21%.",
+      "source_id": "e3"
+    },
+    {
+      "claim": "Elon Musk's Starlink signed a deal with Bharti Airtel and Jio, as retrieved on March 13, 2025.",
+      "source_id": "e7"
+    }
+  ],
+  "unverified_findings": [],
+  "caveats": [
+    "Data retrieval was incomplete due to network connection failures and empty search results on several steps.",
+    "Information is limited to available snippets without full web page analysis."
+  ],
+  "grounding_score": 1.0,
+  "plan": [
+    {
+      "id": "s1",
+      "tool": "web_search",
+      "args": {
+        "query": "Reliance Jio competitive landscape telecom market share India Airtel Vodafone Idea",
+        "max_results": 5
+      },
+      "purpose": "Identify primary competitors, overall market position, and recent industry dynamics in Indian telecom."
+    },
+    {
+      "id": "s2",
+      "tool": "fetch_page",
+      "args": {
+        "url": "@s1.url.0"
+      },
+      "purpose": "Extract detailed facts on Jio's market share, strategic positioning, and key telecom rivals."
+    },
+    {
+      "id": "s3",
+      "tool": "web_search",
+      "args": {
+        "query": "Jio vs Bharti Airtel subscriber count ARPU 5G coverage 2025 2026",
+        "max_results": 5
+      },
+      "purpose": "Gather specific metrics comparing Jio with its primary rival Bharti Airtel across ARPU, 5G, and subscriber growth."
+    },
+    {
+      "id": "s4",
+      "tool": "fetch_page",
+      "args": {
+        "url": "@s3.url.0"
+      },
+      "purpose": "Retrieve detailed financial and operational metric comparisons between Jio and Airtel."
+    },
+    {
+      "id": "s5",
+      "tool": "web_search",
+      "args": {
+        "query": "Jio Platforms digital services enterprise cloud JioFiber competitive advantages",
+        "max_results": 5
+      },
+      "purpose": "Examine Jio's non-wireless telecom competition, including broadband, cloud, and digital services ecosystems."
+    },
+    {
+      "id": "s6",
+      "tool": "fetch_page",
+      "args": {
+        "url": "@s5.url.0"
+      },
+      "purpose": "Extract Insights into Jio Platforms' digital ecosystem competitiveness and enterprise offerings."
+    }
+  ],
+  "execution": [
+    {
+      "id": "s1",
+      "tool": "web_search",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "query": "India telecom market share Jio Airtel Vodafone Idea",
+        "max_results": 5
+      },
+      "retries": 1,
+      "recovered": true,
+      "note": "5 results: https://en.wikipedia.org/?curid=46912831; https://en.wikipedia.org/?curid=45247354; https://en.wikipedia.org/?curid=30861385 ...",
+      "attempts": [
+        {
+          "args": {
+            "query": "Reliance Jio competitive landscape telecom market share India Airtel Vodafone Idea",
+            "max_results": 5
+          },
+          "error": {
+            "kind": "bad_response",
+            "message": "malformed search response (results is not a list)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "tool": "fetch_page",
+      "phase": "research",
+      "status": "failed",
+      "args": {
+        "url": "https://en.wikipedia.org/?curid=46912831"
+      },
+      "retries": 2,
+      "recovered": null,
+      "note": "network: [injected] connection refused (gave up after 2 retries)",
+      "attempts": [
+        {
+          "args": {
+            "url": "https://en.wikipedia.org/?curid=46912831"
+          },
+          "error": {
+            "kind": "network",
+            "message": "[injected] connection refused"
+          }
+        },
+        {
+          "args": {
+            "url": "https://en.wikipedia.org/?curid=46912831"
+          },
+          "error": {
+            "kind": "network",
+            "message": "[injected] connection refused"
+          }
+        },
+        {
+          "args": {
+            "url": "https://en.wikipedia.org/?curid=46912831"
+          },
+          "error": {
+            "kind": "network",
+            "message": "[injected] connection refused"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "tool": "web_search",
+      "phase": "research",
+      "status": "failed",
+      "args": {
+        "query": "Reliance Jio Bharti Airtel ARPU subscriber count 5G",
+        "max_results": 5
+      },
+      "retries": 2,
+      "recovered": null,
+      "note": "empty: search returned no results (gave up after 2 retries)",
+      "attempts": [
+        {
+          "args": {
+            "query": "Jio vs Bharti Airtel subscriber count ARPU 5G coverage 2025 2026",
+            "max_results": 5
+          },
+          "error": {
+            "kind": "empty",
+            "message": "search returned no results"
+          }
+        },
+        {
+          "args": {
+            "query": "Jio vs Airtel ARPU subscriber count 5G comparison",
+            "max_results": 5
+          },
+          "error": {
+            "kind": "empty",
+            "message": "search returned no results"
+          }
+        },
+        {
+          "args": {
+            "query": "Reliance Jio Bharti Airtel ARPU subscriber count 5G",
+            "max_results": 5
+          },
+          "error": {
+            "kind": "empty",
+            "message": "search returned no results"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "tool": "fetch_page",
+      "phase": "research",
+      "status": "skipped",
+      "args": {
+        "url": "@s3.url.0"
+      },
+      "retries": 0,
+      "recovered": null,
+      "note": "dependency s3 has no usable result",
+      "attempts": []
+    },
+    {
+      "id": "s5",
+      "tool": "web_search",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "query": "Jio Platforms enterprise cloud broadband competition Airtel",
+        "max_results": 5
+      },
+      "retries": 1,
+      "recovered": true,
+      "note": "4 results: https://en.wikipedia.org/?curid=7180606; https://en.wikipedia.org/?curid=14601; https://en.wikipedia.org/?curid=45111627 ...",
+      "attempts": [
+        {
+          "args": {
+            "query": "Jio Platforms digital services enterprise cloud JioFiber competitive advantages",
+            "max_results": 5
+          },
+          "error": {
+            "kind": "empty",
+            "message": "search returned no results"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "tool": "fetch_page",
+      "phase": "research",
+      "status": "failed",
+      "args": {
+        "url": "https://en.wikipedia.org/?curid=7180606"
+      },
+      "retries": 2,
+      "recovered": null,
+      "note": "network: [injected] connection refused (gave up after 2 retries)",
+      "attempts": [
+        {
+          "args": {
+            "url": "https://en.wikipedia.org/?curid=7180606"
+          },
+          "error": {
+            "kind": "network",
+            "message": "[injected] connection refused"
+          }
+        },
+        {
+          "args": {
+            "url": "https://en.wikipedia.org/?curid=7180606"
+          },
+          "error": {
+            "kind": "network",
+            "message": "[injected] connection refused"
+          }
+        },
+        {
+          "args": {
+            "url": "https://en.wikipedia.org/?curid=7180606"
+          },
+          "error": {
+            "kind": "network",
+            "message": "[injected] connection refused"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=46912831",
+      "title": "Vodafone Idea"
+    },
+    {
+      "id": "e2",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=45247354",
+      "title": "Airtel India"
+    },
+    {
+      "id": "e3",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=30861385",
+      "title": "Vodafone India"
+    },
+    {
+      "id": "e4",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=48881112",
+      "title": "Jio"
+    },
+    {
+      "id": "e5",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=7180606",
+      "title": "Bharti Airtel"
+    },
+    {
+      "id": "e6",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=14601",
+      "title": "Telecommunications in India"
+    },
+    {
+      "id": "e7",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=45111627",
+      "title": "Starlink"
+    },
+    {
+      "id": "e8",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=9306562",
+      "title": "Aircel"
+    }
+  ],
+  "stats": {
+    "fixes": 4,
+    "recovered_steps": 2,
+    "retries": 4,
+    "failed_steps": 4,
+    "elapsed_seconds": 387.96
+  },
+  "error": null
+}

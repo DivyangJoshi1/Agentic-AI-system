@@ -1,0 +1,489 @@
+{
+  "goal": "Produce a competitive-landscape brief for Samsung",
+  "status": "success",
+  "company": "Samsung",
+  "assumptions": [
+    "The scope centers primarily on Samsung Electronics, the core operating entity for consumer tech and semiconductors.",
+    "Data from 2025 and 2026 provides the most accurate reflection of current market dynamics and competitor standings."
+  ],
+  "summary": "Samsung Electronics is a South Korean multinational consumer electronics and semiconductor corporation operating globally across smartphones, displays, home appliances, and memory products. In consumer hardware, Samsung competes against Apple and Xiaomi in smartphones, while LG Electronics follows Samsung as the second-largest television manufacturer. In the semiconductor sector, Samsung competes with SK Hynix and Micron Technology in High Bandwidth Memory while providing contract foundry services for Apple. Financially, Samsung generated US$ 248.91 billion in revenue and US$ 32.53 billion in operating income in 2025.",
+  "target": {
+    "name": "Samsung",
+    "profile": "Samsung Electronics Co., Ltd. is a South Korean multinational consumer electronics and semiconductor corporation headquartered in Suwon, South Korea."
+  },
+  "competitors": [
+    {
+      "name": "Apple",
+      "positioning": "Major rival in global smartphones that also outsources chip production to contract foundries including Samsung.",
+      "source_ids": [
+        "e6",
+        "e10"
+      ]
+    },
+    {
+      "name": "SK Hynix",
+      "positioning": "South Korean semiconductor competitor in flash memory and High Bandwidth Memory that surpassed Samsung Electronics in market cap.",
+      "source_ids": [
+        "e3",
+        "e11",
+        "e12"
+      ]
+    },
+    {
+      "name": "LG Electronics",
+      "positioning": "Primary competitor in consumer home appliances and televisions, standing as the world's second-largest TV maker behind Samsung.",
+      "source_ids": [
+        "e4"
+      ]
+    },
+    {
+      "name": "Xiaomi",
+      "positioning": "Global smartphone competitor ranking as the third-largest seller behind Apple and Samsung as of 2025.",
+      "source_ids": [
+        "e6"
+      ]
+    },
+    {
+      "name": "Micron Technology",
+      "positioning": "Semiconductor competitor alongside Samsung in memory products including High Bandwidth Memory and flash memory.",
+      "source_ids": [
+        "e11",
+        "e12"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Samsung 2025 Operating Margin (USD)",
+      "expression": "32.53 / 248.91",
+      "value": 0.13068980756096582,
+      "source_ids": [
+        "e13"
+      ]
+    },
+    {
+      "label": "Samsung 2025 Net Margin (USD)",
+      "expression": "33.73 / 248.91",
+      "value": 0.13551082720662086,
+      "source_ids": [
+        "e13"
+      ]
+    },
+    {
+      "label": "Samsung 2025 Equity to Assets Ratio (USD)",
+      "expression": "325.55 / 423",
+      "value": 0.7696217494089834,
+      "source_ids": [
+        "e13"
+      ]
+    },
+    {
+      "label": "Difference between Samsung Net Income and Operating Income in 2025 (USD billion)",
+      "expression": "33.73 - 32.53",
+      "value": 1.1999999999999957,
+      "source_ids": [
+        "e13"
+      ]
+    },
+    {
+      "label": "Difference between Android and Windows global OS market share",
+      "expression": "34.9 - 29.98",
+      "value": 4.919999999999998,
+      "source_ids": [
+        "e14"
+      ]
+    },
+    {
+      "label": "Difference between Android and iOS mobile market share",
+      "expression": "72 - 28",
+      "value": 44,
+      "source_ids": [
+        "e14"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Samsung Electronics Co., Ltd. is a South Korean multinational consumer electronics and semiconductor corporation.",
+      "source_id": "e1"
+    },
+    {
+      "claim": "LG Electronics is the world's second largest television manufacturer behind Samsung Electronics.",
+      "source_id": "e4"
+    },
+    {
+      "claim": "Xiaomi is the third-largest smartphone seller in the world as of 2025, behind Apple and Samsung.",
+      "source_id": "e6"
+    },
+    {
+      "claim": "In May 2019, the biggest smartphone companies (by market share) were Samsung, Huawei and Apple, respectively.",
+      "source_id": "e7"
+    },
+    {
+      "claim": "Apple designs its chips in-house but outsources production to contract foundries including TSMC and Samsung.",
+      "source_id": "e10"
+    },
+    {
+      "claim": "In 2025, the world's largest manufacturers of HBM include SK Hynix, Samsung Electronics, and Micron Technology.",
+      "source_id": "e11"
+    },
+    {
+      "claim": "Samsung Electronics reported revenue of US$ 248.91 billion and operating income of US$ 32.53 billion in 2025.",
+      "source_id": "e13"
+    },
+    {
+      "claim": "Samsung Electronics recorded net income of US$ 33.73 billion in 2025.",
+      "source_id": "e13"
+    }
+  ],
+  "unverified_findings": [],
+  "caveats": [
+    "Evidence relies on general high-level summaries and snippets rather than full financial reports for all competitors.",
+    "Smartphone market share rankings vary across different reported timeframes (e.g., 2019, 2025, Q1 2026)."
+  ],
+  "grounding_score": 1.0,
+  "plan": [
+    {
+      "id": "s1",
+      "tool": "web_search",
+      "args": {
+        "query": "Samsung Electronics competitive landscape market share overview 2025 2026",
+        "max_results": 5
+      },
+      "purpose": "Identify overall market position and competitive profile for Samsung across key business segments."
+    },
+    {
+      "id": "s2",
+      "tool": "web_search",
+      "args": {
+        "query": "Samsung vs Apple Xiaomi smartphone market share 2025 2026",
+        "max_results": 5
+      },
+      "purpose": "Gather recent market share figures and competitive trends in the global smartphone sector."
+    },
+    {
+      "id": "s3",
+      "tool": "web_search",
+      "args": {
+        "query": "Samsung vs SK Hynix TSMC semiconductor HBM memory foundry market share 2025 2026",
+        "max_results": 5
+      },
+      "purpose": "Research Samsung's competitive position in memory chips (DRAM/NAND/HBM) and foundry services relative to key rivals."
+    },
+    {
+      "id": "s4",
+      "tool": "fetch_page",
+      "args": {
+        "url": "@s1.url.0"
+      },
+      "purpose": "Extract detailed strategic insights on Samsung's company-wide competitive status and business outlook."
+    },
+    {
+      "id": "s5",
+      "tool": "fetch_page",
+      "args": {
+        "url": "@s2.url.0"
+      },
+      "purpose": "Extract quantitative market share data and competitive dynamics for Samsung's mobile division."
+    },
+    {
+      "id": "s6",
+      "tool": "fetch_page",
+      "args": {
+        "url": "@s3.url.0"
+      },
+      "purpose": "Extract specialized analysis regarding Samsung's memory chip leadership and foundry competition."
+    }
+  ],
+  "execution": [
+    {
+      "id": "s1",
+      "tool": "web_search",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "query": "Samsung Electronics market share competitive profile 2025",
+        "max_results": 5
+      },
+      "retries": 1,
+      "recovered": true,
+      "note": "5 results: https://en.wikipedia.org/?curid=46445426; https://en.wikipedia.org/?curid=41381138; https://en.wikipedia.org/?curid=27024 ...",
+      "attempts": [
+        {
+          "args": {
+            "query": "Samsung Electronics competitive landscape market share overview 2025 2026",
+            "max_results": 5
+          },
+          "error": {
+            "kind": "bad_response",
+            "message": "malformed search response (results is not a list)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "tool": "web_search",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "query": "Samsung vs Apple Xiaomi smartphone market share 2025 2026",
+        "max_results": 5
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "5 results: https://en.wikipedia.org/?curid=33454300; https://en.wikipedia.org/?curid=11381701; https://en.wikipedia.org/?curid=81060962 ...",
+      "attempts": []
+    },
+    {
+      "id": "s3",
+      "tool": "web_search",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "query": "Samsung vs SK Hynix TSMC semiconductor HBM memory foundry market share 2025 2026",
+        "max_results": 5
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "2 results: https://en.wikipedia.org/?curid=44636056; https://en.wikipedia.org/?curid=14617",
+      "attempts": []
+    },
+    {
+      "id": "s4",
+      "tool": "fetch_page",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "url": "https://en.wikipedia.org/?curid=46445426"
+      },
+      "retries": 1,
+      "recovered": true,
+      "note": "fetched 6000 chars from https://en.wikipedia.org/?curid=46445426 (title: 'Samsung Electronics - Wikipedia')",
+      "attempts": [
+        {
+          "args": {
+            "url": "https://en.wikipedia.org/?curid=46445426"
+          },
+          "error": {
+            "kind": "timeout",
+            "message": "[injected] page request timed out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "tool": "fetch_page",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "url": "https://en.wikipedia.org/?curid=11381701"
+      },
+      "retries": 1,
+      "recovered": true,
+      "note": "fetched 6000 chars from https://en.wikipedia.org/?curid=11381701 (title: 'Usage share of operating systems - Wikipedia')",
+      "attempts": [
+        {
+          "args": {
+            "url": "https://en.wikipedia.org/?curid=33454300"
+          },
+          "error": {
+            "kind": "empty",
+            "message": "page has too little readable text"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "tool": "fetch_page",
+      "phase": "research",
+      "status": "ok",
+      "args": {
+        "url": "https://en.wikipedia.org/?curid=44636056"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "fetched 6000 chars from https://en.wikipedia.org/?curid=44636056 (title: 'High Bandwidth Memory - Wikipedia')",
+      "attempts": []
+    },
+    {
+      "id": "c1",
+      "tool": "calculator",
+      "phase": "analysis",
+      "status": "ok",
+      "args": {
+        "expression": "32.53 / 248.91"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "32.53 / 248.91 = 0.13068980756096582",
+      "attempts": []
+    },
+    {
+      "id": "c2",
+      "tool": "calculator",
+      "phase": "analysis",
+      "status": "ok",
+      "args": {
+        "expression": "33.73 / 248.91"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "33.73 / 248.91 = 0.13551082720662086",
+      "attempts": []
+    },
+    {
+      "id": "c3",
+      "tool": "calculator",
+      "phase": "analysis",
+      "status": "ok",
+      "args": {
+        "expression": "325.55 / 423"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "325.55 / 423 = 0.7696217494089834",
+      "attempts": []
+    },
+    {
+      "id": "c4",
+      "tool": "calculator",
+      "phase": "analysis",
+      "status": "ok",
+      "args": {
+        "expression": "33.73 - 32.53"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "33.73 - 32.53 = 1.1999999999999957",
+      "attempts": []
+    },
+    {
+      "id": "c5",
+      "tool": "calculator",
+      "phase": "analysis",
+      "status": "ok",
+      "args": {
+        "expression": "34.9 - 29.98"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "34.9 - 29.98 = 4.919999999999998",
+      "attempts": []
+    },
+    {
+      "id": "c6",
+      "tool": "calculator",
+      "phase": "analysis",
+      "status": "ok",
+      "args": {
+        "expression": "72 - 28"
+      },
+      "retries": 0,
+      "recovered": false,
+      "note": "72 - 28 = 44",
+      "attempts": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "e1",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=46445426",
+      "title": "Samsung Electronics"
+    },
+    {
+      "id": "e2",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=41381138",
+      "title": "Electronics industry in Bangladesh"
+    },
+    {
+      "id": "e3",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=27024",
+      "title": "Economy of South Korea"
+    },
+    {
+      "id": "e4",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=656589",
+      "title": "LG Electronics"
+    },
+    {
+      "id": "e5",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=383687",
+      "title": "NEC"
+    },
+    {
+      "id": "e6",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=33454300",
+      "title": "Xiaomi"
+    },
+    {
+      "id": "e7",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=11381701",
+      "title": "Usage share of operating systems"
+    },
+    {
+      "id": "e8",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=81060962",
+      "title": "History of smartphones"
+    },
+    {
+      "id": "e9",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=167079",
+      "title": "Smartphone"
+    },
+    {
+      "id": "e10",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=32327247",
+      "title": "Apple silicon"
+    },
+    {
+      "id": "e11",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=44636056",
+      "title": "High Bandwidth Memory"
+    },
+    {
+      "id": "e12",
+      "kind": "snippet",
+      "url": "https://en.wikipedia.org/?curid=14617",
+      "title": "Intel"
+    },
+    {
+      "id": "e13",
+      "kind": "page",
+      "url": "https://en.wikipedia.org/?curid=46445426",
+      "title": "Samsung Electronics - Wikipedia"
+    },
+    {
+      "id": "e14",
+      "kind": "page",
+      "url": "https://en.wikipedia.org/?curid=11381701",
+      "title": "Usage share of operating systems - Wikipedia"
+    },
+    {
+      "id": "e15",
+      "kind": "page",
+      "url": "https://en.wikipedia.org/?curid=44636056",
+      "title": "High Bandwidth Memory - Wikipedia"
+    }
+  ],
+  "stats": {
+    "fixes": 2,
+    "recovered_steps": 3,
+    "retries": 1,
+    "elapsed_seconds": 118.95
+  },
+  "error": null
+}
